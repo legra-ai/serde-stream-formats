@@ -4,6 +4,23 @@ import unittest
 
 
 class DependabotPolicyTests(unittest.TestCase):
+    def test_shared_action_pins_are_grouped(self):
+        config = Path(__file__).resolve().parents[1] / ".github/dependabot.yml"
+        actions = config.read_text().split("package-ecosystem: github-actions", 1)[1]
+        self.assertRegex(
+            actions,
+            r"(?m)^      shared-actions:\n"
+            r"        applies-to: version-updates\n"
+            r"        patterns: \['legra-ai/github-actions\*'\]$",
+        )
+        self.assertRegex(
+            actions,
+            r"(?m)^      security:\n"
+            r"        applies-to: security-updates\n"
+            r"        patterns: \['\*'\]$",
+        )
+        self.assertIn("prefix: ci\n      include: scope", actions)
+
     def test_dedicated_merge_identity(self):
         root = Path(__file__).resolve().parents[1]
         path = root / ".github/workflows/dependabot-merge.yml"
