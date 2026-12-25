@@ -426,7 +426,7 @@ dependencies = [
 
 [[package]]
 name = "serde-stream-formats"
-version = "0.1.27"
+version = "0.1.28"
 dependencies = [
  "bytes",
  "postcard",
